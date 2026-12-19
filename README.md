@@ -1,53 +1,53 @@
 # Multi-Mode Resonance & FRF Visualizer
 
-Çok modlu dinamik sistemlerin frekans yanıt fonksiyonunu (**FRF — Frequency Response Function**) hesaplayan ve sönümleme oranına göre rezonans davranışını 3 boyutlu yüzey ile 2 boyutlu süpürme (sweep) grafiğinde görselleştiren Python aracı.
+A Python tool that computes the Frequency Response Function (**FRF**) of multi-mode dynamic systems and visualizes resonance behavior across damping ratios using a 3D surface plot and a 2D swept response curve.
 
-## Özellikler
+## Features
 
-- **Çok Modlu FRF Hesaplama (`compute_frf`):** Birden fazla doğal frekans ($f_n$), sönümleme oranı ($\zeta$) ve modal kazanç için dinamik büyütme yanıtını hesaplar.
-- **Frekans–Sönümleme Yüzeyi (`compute_damping_surface`):** Uyarım frekansı ve sönümleme oranı gridi üzerinden genlik yüzeyini üretir.
-- **Baskın Mod Tespiti (`find_dominant_modes`):** `scipy.signal.find_peaks` kullanarak belirlenen çıkıntı (prominence) eşiğine göre rezonans tepe noktalarını bulur.
-- **Çift Panelli Görselleştirme (`plot_resonance_dashboard`):** Koyu temalı figürde sol panelde **3D Mod & Sönümleme Yüzeyi**, sağ panelde ise işaretlenmiş mod etiketleriyle **Süpürme Yanıt Eğrisi** sunar.
+- **Multi-Mode FRF Calculation (`compute_frf`):** Computes dynamic amplification across sweep frequencies for multiple natural frequencies ($f_n$), damping ratios ($\zeta$), and modal gains.
+- **Frequency–Damping Surface (`compute_damping_surface`):** Generates a response magnitude surface across a mesh of excitation frequencies and damping ratios.
+- **Dominant Mode Detection (`find_dominant_modes`):** Uses `scipy.signal.find_peaks` to locate resonance peaks above a configurable prominence threshold.
+- **Dual-Panel Dashboard (`plot_resonance_dashboard`):** Renders a dark-themed figure featuring a **3D Mode & Damping Landscape** on the left and a **Swept Response** profile with annotated peak modes on the right.
 
-## Gereksinimler
+## Requirements
 
 - Python 3.9+
 - `numpy`
 - `matplotlib`
 - `scipy`
 
-Kurulum için:
+Install the dependencies with:
 
 ```bash
 pip install numpy matplotlib scipy
 ```
 
-## Kullanım
+## Usage
 
-Kodun `compute_frf` fonksiyonunun ilk satırındaki metni temizledikten sonra betiği doğrudan çalıştırabilirsin:
+After removing the stray text on the first line of `compute_frf`, run the script directly:
 
 ```bash
 python main.py
 ```
 
-### Örnek Parametreler (`main`)
+### Default Simulation Parameters (`main`)
 
-Varsayılan çalıştırmada:
-- **Frekans aralığı:** `5.0 Hz` – `120.0 Hz` (`2301` nokta)
-- **Doğal frekanslar (`natural_freqs_hz`):** `[24.5, 68.0, 104.0]` Hz
-- **Sönümleme oranları (`damping_ratios`):** `[0.025, 0.018, 0.015]`
-- **Modal kazançlar (`modal_gains`):** `[1.0, 0.55, 0.30]`
-- **Ölçüm gürültüsü:** `rng = np.random.default_rng(42)` ile `sigma = 0.012` normal dağılımlı gürültü eklenir.
+In the default run:
+- **Frequency range:** `5.0 Hz` – `120.0 Hz` (`2301` points)
+- **Natural frequencies (`natural_freqs_hz`):** `[24.5, 68.0, 104.0]` Hz
+- **Damping ratios (`damping_ratios`):** `[0.025, 0.018, 0.015]`
+- **Modal gains (`modal_gains`):** `[1.0, 0.55, 0.30]`
+- **Measurement noise:** Adds Gaussian noise (`sigma = 0.012`) using `np.random.default_rng(42)`, clipped at `0.0`.
 
-## Modül ve Fonksiyon Özeti
+## Function Overview
 
-| Fonksiyon | Açıklama |
+| Function | Description |
 | :--- | :--- |
-| `compute_frf(frequencies_hz, natural_freqs_hz, damping_ratios, modal_gains)` | Her mod için $r = f / f_n$ oranına göre genlik büyütmesini hesaplayıp toplar. |
-| `compute_damping_surface(frequencies_hz, damping_grid, natural_freqs_hz, modal_gains)` | Frekans ve sönümleme matrisleri üzerinde 2B genlik yüzeyi oluşturur. |
-| `find_dominant_modes(frequencies_hz, response, min_prominence_frac=0.05)` | Maksimum yanıtın belirli bir kesrine göre baskın tepe indekslerini döndürür. |
-| `plot_resonance_dashboard(frequencies_hz, response, peaks, natural_freqs_hz, modal_gains)` | 3B yüzey grafiği ve 2B FRF tepe etiketli paneli çizer. |
+| `compute_frf(frequencies_hz, natural_freqs_hz, damping_ratios, modal_gains)` | Computes and sums dynamic amplification across modes using $r = f / f_n$. |
+| `compute_damping_surface(frequencies_hz, damping_grid, natural_freqs_hz, modal_gains)` | Evaluates a 2D response surface across frequency and damping ratio grids. |
+| `find_dominant_modes(frequencies_hz, response, min_prominence_frac=0.05)` | Returns indices of dominant resonance peaks relative to the peak response. |
+| `plot_resonance_dashboard(frequencies_hz, response, peaks, natural_freqs_hz, modal_gains)` | Plots the 3D surface and 2D FRF peak-annotated dashboard. |
 
-## Lisans
+## License
 
-Bu proje [MIT Lisansı](LICENSE) altında sunulmaktadır.
+This project is licensed under the [MIT License](LICENSE).
